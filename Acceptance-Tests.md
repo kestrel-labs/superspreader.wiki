@@ -36,47 +36,38 @@ From low health, state should revert to `HEALTHY`.
 ### Depends
 - [firmware upload](#firmware-upload)
 
-## zoonotic infection
-Exposure to zoonotic source should lead to infection.
-### Acceptance Criteria
-- After X number of sleep cycles when exposed to zoonotic source,
-  `HEALTHY` state should transition to `INFECTED_ASYM`
+## health reversion
+```
+Scenario: Uninfected/susceptible bracelet should revert to HEALTHY over time.
+Given a state in the range of [SUPER_HEALTHY, INFECTED_ASYM)
+      | state             |
+      | SUPER_HEALTHY     | 
+      | HEALTHY           |
+      | INFECTED_ASYM - 1 |
+When multiple sleep cycles
+      | state             | cycles |
+      | SUPER_HEALTHY     | 5      |
+      | HEALTHY           | 0      |
+      | INFECTED_ASYM - 1 | 20     |
+Then the state should be HEALTHY for 10 cycles
+```
 
-### Depends
-- [firmware upload](#firmware-upload)
-
-## human asymptomatic infection
-Exposure to contagious human source should lead to infection.
-### Acceptance Criteria
-- After X number of sleep cycles when exposed to `INFECTED_ASYM` source,
-  `HEALTHY` state should transition to `INFECTED_ASYM`
-
-### Depends
-- [firmware upload](#firmware-upload)
-
-## human symptomatic infection
-Exposure to contagious human source should lead to infection.
-### Acceptance Criteria
-- After X number of sleep cycles when exposed to `INFECTED_SYM` source,
-  `HEALTHY` state should transition to `INFECTED_ASYM`
-
-### Depends
-- [firmware upload](#firmware-upload)
-
-## human late infection
-Exposure to contagious human source should lead to infection.
-### Acceptance Criteria
-- After X number of sleep cycles when exposed to `INFECTED_SYM_LATE` source,
-  `HEALTHY` state should transition to `INFECTED_ASYM`
-
-### Depends
-- [firmware upload](#firmware-upload)
-
-## zombie infection
-Exposure to zombie source should lead to infection.
-### Acceptance Criteria
-- After X number of sleep cycles when exposed to `ZOMBIE` source,
-  `HEALTHY` state should transition to `INFECTED_ASYM`
-
-### Depends
-- [firmware upload](#firmware-upload)
+## infection
+```
+Scenario: Exposure to an infectious source should lead to infection
+Given a HEALTHY bracelet exposed to an infectious source
+      | infectious source |
+      | CAT               |
+      | INFECTED_ASYM     |
+      | INFECTED_SYM      |
+      | INFECTED_SYM_LATE |
+      | ZOMBIE            |
+When exposed multiple times 
+      | infectious source | times |
+      | CAT               |  8    |
+      | INFECTED_ASYM     | 14    |
+      | INFECTED_SYM      | 14    |
+      | INFECTED_SYM_LATE | 14    |
+      | ZOMBIE            | 14    |
+Then the bracelet should become INFECTED_ASYM
+```
