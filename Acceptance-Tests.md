@@ -20,18 +20,6 @@ to give the player some minor exposure resistance.
 ### Depends
 - [firmware upload](#firmware-upload)
 
-## super healthy to healthy reversion
-From `SUPER_HEALTHY`, state should revert to `HEALTHY`.
-### Acceptance Criteria
-- After X number of sleep cycles, state should transition from
-  `SUPER_HEALTHY` to `HEALTHY` and stay there (check for Y cycles).
-### Depends
-- [firmware upload](#firmware-upload)
-
-## low health to healthy reversion
-From low health, state should revert to `HEALTHY`.
-### Acceptance Criteria
-- After X number of sleep cycles, state should transition
   to `HEALTHY` and stay there (check for Y cycles).
 ### Depends
 - [firmware upload](#firmware-upload)
