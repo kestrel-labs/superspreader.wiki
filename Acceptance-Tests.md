@@ -44,3 +44,39 @@ Exposure to zoonotic source should lead to infection.
 
 ### Depends
 - [firmware upload](#firmware-upload)
+
+## human asymptomatic infection
+Exposure to contagious human source should lead to infection.
+### Acceptance Criteria
+- After X number of sleep cycles when exposed to `INFECTED_ASYM` source,
+  `HEALTHY` state should transition to `INFECTED_ASYM`
+
+### Depends
+- [firmware upload](#firmware-upload)
+
+## human symptomatic infection
+Exposure to contagious human source should lead to infection.
+### Acceptance Criteria
+- After X number of sleep cycles when exposed to `INFECTED_SYM` source,
+  `HEALTHY` state should transition to `INFECTED_ASYM`
+
+### Depends
+- [firmware upload](#firmware-upload)
+
+## human late infection
+Exposure to contagious human source should lead to infection.
+### Acceptance Criteria
+- After X number of sleep cycles when exposed to `INFECTED_SYM_LATE` source,
+  `HEALTHY` state should transition to `INFECTED_ASYM`
+
+### Depends
+- [firmware upload](#firmware-upload)
+
+## zombie infection
+Exposure to zombie source should lead to infection.
+### Acceptance Criteria
+- After X number of sleep cycles when exposed to `ZOMBIE` source,
+  `HEALTHY` state should transition to `INFECTED_ASYM`
+
+### Depends
+- [firmware upload](#firmware-upload)
