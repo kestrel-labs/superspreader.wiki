@@ -1,7 +1,7 @@
 ## smoke test
 bracelet is powered using programming pins.
 ### Acceptance Criteria
-- No more than <XXX> mA is consumed.
+- No more than XXX mA is consumed.
 ### Depends
 - bracelet assembled  
 
@@ -11,6 +11,10 @@ bracelet is powered using programming pins.
 - Upload completes
 ### Depends
 - [smoke test](#smoke-test)
+
+## check pins
+treatment pin
+leds illuminate
 
 ## initial super healthy
 Initially, the bracelet starts in a `SUPER_HEALTHY` state
