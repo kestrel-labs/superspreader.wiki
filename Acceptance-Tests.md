@@ -16,6 +16,9 @@ bracelet is powered using programming pins.
 treatment pin
 leds illuminate
 
+## bluetooth broadcast
+bluetooth chip should advertise id
+
 ## initial super healthy
 Initially, the bracelet starts in a `SUPER_HEALTHY` state
 to give the player some minor exposure resistance.
